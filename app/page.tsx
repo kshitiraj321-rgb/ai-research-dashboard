@@ -81,7 +81,15 @@ export default function Home() {
     ).length,
   },
 ];
+useEffect(() => {
+  fetchArticles();
 
+  const interval = setInterval(() => {
+    fetchArticles();
+  }, 30000);
+
+  return () => clearInterval(interval);
+}, []);
   return (
     <main className="min-h-screen bg-black text-white p-6">
       {/* HEADER */}
